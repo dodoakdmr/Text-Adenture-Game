@@ -1,0 +1,389 @@
+{
+    "start": "boot_sequence",
+    "player": {
+        "health": 100,
+        "inventory": [],
+        "flags": {}
+    },
+    "scenes": {
+        "boot_sequence": {
+            "title": "BOOT",
+            "ascii": [
+                "██████╗  ██████╗  ██████╗ ████████╗",
+                "██╔══██╗██╔═══██╗██╔═══██╗╚══██╔══╝",
+                "██████╔╝██║   ██║██║   ██║   ██║   ",
+                "██╔══██╗██║   ██║██║   ██║   ██║   ",
+                "██████╔╝╚██████╔╝╚██████╔╝   ██║   ",
+                "╚═════╝  ╚═════╝  ╚═════╝    ╚═╝   ",
+                "",
+                " . . . . . . .  E X E   B A Ş L A T I L I Y O R  . . . . . . . "
+            ],
+            "text": [
+                "Bellek eşleşmesi sağlandı.",
+                "Bozuk kayıt kümeleri taranıyor...",
+                "Bir kullanıcı oturumu bulundu.",
+                "Ama kimlik bilgileri eksik.",
+                "",
+                "Karanlığın içinden bir satır beliriyor:",
+                "\"Kimsin sen?\""
+            ],
+            "choices": [
+                {
+                    "text": "Adını söyle",
+                    "next": "identity_prompt"
+                },
+                {
+                    "text": "Sessiz kal",
+                    "next": "silence"
+                }
+            ]
+        },
+        "identity_prompt": {
+            "title": "KİMLİK DOĞRULAMA",
+            "ascii": [
+                "┌───────────────────────────────────────────────┐",
+                "│            IDENTITY VERIFICATION              │",
+                "├───────────────────────────────────────────────┤",
+                "│ user: unknown                                 │",
+                "│ status: fragmented memory                     │",
+                "│ source: unauthorized shell                    │",
+                "│                                               │",
+                "│ > enter_name                                  │",
+                "└───────────────────────────────────────────────┘"
+            ],
+            "text": [
+                "Sistem seni izliyor gibi.",
+                "Bir isim girmezsen bu yer seni yutacak."
+            ],
+            "input": {
+                "type": "name",
+                "save_to": "name"
+            },
+            "choices": [
+                {
+                    "text": "Devam et",
+                    "next": "awakening"
+                }
+            ]
+        },
+        "silence": {
+            "title": "SESSİZLİK",
+            "ascii": [
+                "               .--------.",
+                "             .'  .-.   /|",
+                "            /   (   ) / |",
+                "           /'.   '-' /  |",
+                "          /   '.___.'   |",
+                "         /              |",
+                "        /   S I L E N C E|",
+                "       /________________|"
+            ],
+            "text": [
+                "Cevap vermiyorsun.",
+                "Terminal birkaç saniye boyunca hiçbir şey yazmıyor.",
+                "Sonra tek bir satır beliriyor:",
+                "\"Kim olduğunu bilmiyorsan, ne olduğunu da bilemezsin.\""
+            ],
+            "choices": [
+                {
+                    "text": "Kimliğini hatırlamaya çalış",
+                    "next": "identity_prompt"
+                }
+            ]
+        },
+        "awakening": {
+            "title": "UYANIŞ",
+            "ascii": [
+                "                 _____________",
+                "              .-'             '-.",
+                "            .'    .--.   .--.    '.",
+                "           /    .'_  _'.'_  _'.    \\",
+                "          /    /  /\\/\\   /\\/\\  \\    \\",
+                "         ;    |  |    | |    |  |    ;",
+                "         |    |  | () | | () |  |    |",
+                "         ;    |  |____| |____|  |    ;",
+                "          \\    \\        ^      /    /",
+                "           \\    '._   ___   _.'    /",
+                "            '.     '-.___.-'     .'",
+                "              '-._           _.-'",
+                "                   '-------'"
+            ],
+            "text": [
+                "Bir anda ekran titriyor.",
+                "Parçalanmış görüntüler gözünün önünden geçiyor.",
+                "Soğuk bir odadasın.",
+                "Önünde eski bir terminal, sağında çelik bir kapı, solunda titreyen bir monitör var."
+            ],
+            "choices": [
+                {
+                    "text": "Terminale yaklaş",
+                    "next": "terminal_room"
+                },
+                {
+                    "text": "Çelik kapıyı incele",
+                    "next": "steel_door"
+                },
+                {
+                    "text": "Titreyen monitöre bak",
+                    "next": "monitor"
+                }
+            ]
+        },
+        "terminal_room": {
+            "title": "TERMINAL",
+            "ascii": [
+                "        _____________________________________________",
+                "       / .-----------------------------------------. \\",
+                "      / /                                         /| \\",
+                "     / /   > bootlog_recovered                    / |  \\",
+                "    / /    > user profile damaged                 /  |   \\",
+                "   / /     > admin access revoked                 /   |    \\",
+                "  / /      > door control linked                  /    |     \\",
+                " / /_____________________________________________/     |      \\",
+                "|  _____________________________________________  |    |      |",
+                "| |                                             | |    |      |",
+                "| |   [F1] LOGIN    [F2] MAP    [F3] LOGS       | |    |      |",
+                "| |_____________________________________________| |    |      |",
+                "|/_______________________________________________\\|    |______|",
+                "   /_/                                     \\_\\"
+            ],
+            "text": [
+                "Eski terminal çalışıyor.",
+                "Bazı log kayıtları kurtarılmış görünüyor.",
+                "Kapı kontrol sistemi bu terminale bağlı olabilir."
+            ],
+            "effects": {
+                "add_item": [
+                    "access_hint"
+                ]
+            },
+            "choices": [
+                {
+                    "text": "Sistem loglarını oku",
+                    "next": "logs"
+                },
+                {
+                    "text": "Kapı kontrolüne erişmeyi dene",
+                    "next": "door_control"
+                },
+                {
+                    "text": "Odanın ortasına geri dön",
+                    "next": "awakening"
+                }
+            ]
+        },
+        "steel_door": {
+            "title": "ÇELİK KAPI",
+            "ascii": [
+                "              __________________________________",
+                "             |  ______________________________  |",
+                "             | |                              | |",
+                "             | |                              | |",
+                "             | |                              | |",
+                "             | |         [ ACCESS ]          | |",
+                "             | |                              | |",
+                "             | |                              | |",
+                "             | |______________________________| |",
+                "             |__________________________________|",
+                "                       ||            ||",
+                "                       ||            ||",
+                "                       []            []"
+            ],
+            "text": [
+                "Kapı ağır ve endüstriyel görünüyor.",
+                "Yan panelde elektronik kilit aktif.",
+                "Doğrudan açılacak gibi değil."
+            ],
+            "choices": [
+                {
+                    "text": "Kart okuyucuyu zorla",
+                    "next": "forced_entry"
+                },
+                {
+                    "text": "Geri dön",
+                    "next": "awakening"
+                }
+            ]
+        },
+        "monitor": {
+            "title": "MONİTÖR",
+            "ascii": [
+                "         _______________________________________",
+                "        | .-----------------------------------. |",
+                "        | |  SIGNAL LOST...                   | |",
+                "        | |                                   | |",
+                "        | |        ▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒            | |",
+                "        | |      ▒▒            ▒▒▒            | |",
+                "        | |    ▒▒   0x13 0x7A    ▒▒           | |",
+                "        | |      ▒▒            ▒▒▒            | |",
+                "        | |        ▒▒▒▒▒▒▒▒▒▒▒▒▒              | |",
+                "        | |                                   | |",
+                "        | |  'DON'T TRUST THE FIRST VOICE'    | |",
+                "        | '-----------------------------------' |",
+                "        |_______________________________________|",
+                "               \\_________________________/"
+            ],
+            "text": [
+                "Ekran parazitli.",
+                "Ama mesaj net:",
+                "\"İlk duyduğun sese güvenme.\""
+            ],
+            "effects": {
+                "add_flag": {
+                    "warned": true
+                }
+            },
+            "choices": [
+                {
+                    "text": "Mesajı aklında tut ve geri dön",
+                    "next": "awakening"
+                }
+            ]
+        },
+        "logs": {
+            "title": "KAYITLAR",
+            "ascii": [
+                "┌────────────────────────────────────────────────────┐",
+                "│  RECOVERED LOGS                                   │",
+                "├────────────────────────────────────────────────────┤",
+                "│  [00:14:02] intrusion detected                     │",
+                "│  [00:14:08] sector lockdown enabled                │",
+                "│  [00:14:13] memory wipe interrupted                │",
+                "│  [00:14:16] subject responded to voice channel     │",
+                "│  [00:14:20] door override requires 3-digit code    │",
+                "│  [00:14:21] hint: last stable sector = 731         │",
+                "└────────────────────────────────────────────────────┘"
+            ],
+            "text": [
+                "Bir satır dikkatini çekiyor:",
+                "Kapı override kodu için son kararlı sektör değeri kullanılmış.",
+                "Kod: 731 olabilir."
+            ],
+            "effects": {
+                "add_item": [
+                    "door_code_731"
+                ]
+            },
+            "choices": [
+                {
+                    "text": "Kapı kontrolüne git",
+                    "next": "door_control"
+                },
+                {
+                    "text": "Geri dön",
+                    "next": "terminal_room"
+                }
+            ]
+        },
+        "door_control": {
+            "title": "KAPI KONTROL",
+            "ascii": [
+                "┌───────────────────────────────────────────────┐",
+                "│ DOOR CONTROL PANEL                            │",
+                "├───────────────────────────────────────────────┤",
+                "│ [1] [2] [3]                                   │",
+                "│ [4] [5] [6]                                   │",
+                "│ [7] [8] [9]                                   │",
+                "│ [C] [0] [E]                                   │",
+                "│                                               │",
+                "│ STATUS: LOCKED                                │",
+                "└───────────────────────────────────────────────┘"
+            ],
+            "text": [
+                "Terminal, override kodu bekliyor."
+            ],
+            "choices": [
+                {
+                    "text": "731 kodunu gir",
+                    "next": "door_open",
+                    "requires": {
+                        "item": "door_code_731"
+                    }
+                },
+                {
+                    "text": "Rastgele bir kod dene",
+                    "next": "alarm"
+                },
+                {
+                    "text": "Vazgeç ve geri dön",
+                    "next": "terminal_room"
+                }
+            ]
+        },
+        "alarm": {
+            "title": "ALARM",
+            "ascii": [
+                " █████╗ ██╗      █████╗ ██████╗ ███╗   ███╗",
+                "██╔══██╗██║     ██╔══██╗██╔══██╗████╗ ████║",
+                "███████║██║     ███████║██████╔╝██╔████╔██║",
+                "██╔══██║██║     ██╔══██║██╔══██╗██║╚██╔╝██║",
+                "██║  ██║███████╗██║  ██║██║  ██║██║ ╚═╝ ██║",
+                "╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝"
+            ],
+            "text": [
+                "Yanlış kod.",
+                "Kırmızı ışıklar yanıyor.",
+                "Oda boyunca metalik bir alarm sesi yankılanıyor."
+            ],
+            "effects": {
+                "health_change": -20
+            },
+            "choices": [
+                {
+                    "text": "Paniği bastır ve terminale dön",
+                    "next": "terminal_room"
+                }
+            ]
+        },
+        "forced_entry": {
+            "title": "ZORLAMA",
+            "ascii": [
+                "         ________________________________",
+                "        /  / / / / / / / / / / / / / / /|",
+                "       /__/ /_/ /_/ /_/ /_/ /_/ /_/ /_/ |",
+                "       |                              |  |",
+                "       |   >>> ACCESS DENIED <<<      |  |",
+                "       |                              |  |",
+                "       |______________________________| /",
+                "       |______________________________|/"
+            ],
+            "text": [
+                "Kapıyı zorlamaya çalışıyorsun ama sistem seni geri itiyor.",
+                "Bu yol kaba kuvvetle açılamaz."
+            ],
+            "choices": [
+                {
+                    "text": "Geri çekil",
+                    "next": "awakening"
+                }
+            ]
+        },
+        "door_open": {
+            "title": "KAPI AÇILDI",
+            "ascii": [
+                "             __________________________________",
+                "            |  _____________________________   |",
+                "            | |                           /|   |",
+                "            | |                          / |   |",
+                "            | |                         /  |   |",
+                "            | |                        /   |   |",
+                "            | |                       /    |   |",
+                "            | |______________________/     |   |",
+                "            |______________________________|   |",
+                "                         /                     /",
+                "                        /_____________________/"
+            ],
+            "text": [
+                "Elektronik kilit çözülüyor.",
+                "Kapı ağır bir sesle yana kayıyor.",
+                "Dışarıda uzun, loş bir koridor var.",
+                "Bir ses daha duyuyorsun:",
+                "\"Şimdi hatırlamaya başlayabilirsin.\""
+            ],
+            "ending": {
+                "type": "win",
+                "text": "İlk bölümü geçtin. Koridorun diğer ucunda cevaplar seni bekliyor."
+            }
+        }
+    }
+}
